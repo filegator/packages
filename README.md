@@ -11,7 +11,7 @@ never change when a format is added.
 ## Layout
 
 ```text
-.github/workflows/publish.yml   publish workflow (dispatch or manual, tag input)
+.github/workflows/publish.yml   publish workflow (hourly poll or manual tag input)
 packaging/systemd/              systemd unit shipped in the package
 packaging/debian/               maintainer scripts and copyright
 scripts/build-debs.sh           build .deb files from release tarballs
@@ -25,9 +25,10 @@ in the force-updated `backup/previous` tag for rollback.
 
 ## Publishing
 
-The workflow runs on `repository_dispatch` (type `release`, payload `tag`) sent
-by the main `filegator/filegator` release workflow, or manually through
-`workflow_dispatch` with a tag input such as `v8.1.3`.
+The workflow polls the latest final release of `filegator/filegator` once an
+hour and skips it if all four architectures are already in the pool. It can
+also be run manually through `workflow_dispatch` with a tag input such as
+`v8.1.3`; a manual run always republishes that tag.
 
 Required secrets in the protected `packages` environment:
 
@@ -37,9 +38,9 @@ Required secrets in the protected `packages` environment:
 The public key is exported to `/apt/filegator-archive-keyring.gpg` on every
 publish.
 
-Final releases (`v8.1.3` → `8.1.3`) are indexed in the `stable` suite;
-pre-releases (`v8.0.0-rc1` → `8.0.0~rc1`) appear in `testing` and never in
-`stable`. The pool retains the newest five versions per architecture.
+Only final releases (`v8.1.3` → `8.1.3`) are published, to the `stable` suite;
+pre-release tags are rejected. The pool retains the newest three versions per
+architecture.
 
 ## Local build
 

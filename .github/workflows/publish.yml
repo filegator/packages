@@ -1,12 +1,12 @@
 name: Publish packages
 
 on:
-  repository_dispatch:
-    types: [release]
+  schedule:
+    - cron: '17 * * * *'
   workflow_dispatch:
     inputs:
       tag:
-        description: Release tag to publish, for example v8.1.3
+        description: Final release tag to publish, for example v8.1.3
         required: true
         type: string
 
@@ -22,17 +22,9 @@ jobs:
     runs-on: ubuntu-latest
     environment: packages
     env:
-      TAG: ${{ github.event.client_payload.tag || inputs.tag }}
+      SKIP: "false"
     steps:
       - uses: actions/checkout@v7
-
-      - name: Validate tag
-        run: |
-          set -euo pipefail
-          if ! printf '%s' "$TAG" | grep -Eq '^v[0-9][0-9A-Za-z.+~-]*$'; then
-            echo "invalid release tag: $TAG" >&2
-            exit 1
-          fi
 
       - name: Install packaging tools
         run: |
@@ -40,7 +32,55 @@ jobs:
           sudo apt-get update
           sudo apt-get install -y --no-install-recommends apt-utils gnupg
 
+      - name: Resolve tag
+        env:
+          INPUT_TAG: ${{ inputs.tag }}
+        run: |
+          set -euo pipefail
+          tag="${INPUT_TAG:-}"
+          if [ -z "$tag" ]; then
+            # Follow the latest-release redirect instead of the API so scheduled
+            # runs do not depend on an unauthenticated rate limit.
+            tag=$(curl -fsSL -o /dev/null -w '%{url_effective}' \
+              https://github.com/filegator/filegator/releases/latest | sed 's|.*/tag/||')
+          fi
+          if ! printf '%s' "$tag" | grep -Eq '^v[0-9]+(\.[0-9]+)+$'; then
+            echo "not a final release tag: $tag" >&2
+            exit 1
+          fi
+          echo "TAG=$tag" >> "$GITHUB_ENV"
+
+      - name: Fetch current published tree
+        run: |
+          set -euo pipefail
+          stage="$RUNNER_TEMP/site"
+          rm -rf "$stage"
+          mkdir -p "$stage"
+          if git ls-remote --exit-code --heads origin gh-pages >/dev/null 2>&1; then
+            git fetch --depth=1 origin gh-pages:refs/remotes/origin/gh-pages
+            git archive refs/remotes/origin/gh-pages | tar -x -C "$stage"
+          fi
+
+      - name: Check if already published
+        run: |
+          set -euo pipefail
+          skip=false
+          if [ "${{ github.event_name }}" = "schedule" ]; then
+            version="${TAG#v}"
+            pool="$RUNNER_TEMP/site/apt/pool/main/f/filegator"
+            all=true
+            for arch in amd64 arm64 armhf i386; do
+              [ -f "$pool/filegator_${version}_${arch}.deb" ] || all=false
+            done
+            if [ "$all" = true ]; then
+              echo "$TAG is already published; nothing to do"
+              skip=true
+            fi
+          fi
+          echo "SKIP=$skip" >> "$GITHUB_ENV"
+
       - name: Download release assets
+        if: env.SKIP != 'true'
         run: |
           set -euo pipefail
           assets="$RUNNER_TEMP/assets"
@@ -64,31 +104,23 @@ jobs:
           (cd "$assets" && sha256sum -c selected.sha256)
 
       - name: Build .deb packages
+        if: env.SKIP != 'true'
         run: |
           set -euo pipefail
           scripts/build-debs.sh "$TAG" "$RUNNER_TEMP/assets" "$RUNNER_TEMP/debs"
 
-      - name: Fetch current published tree
-        run: |
-          set -euo pipefail
-          stage="$RUNNER_TEMP/site"
-          rm -rf "$stage"
-          mkdir -p "$stage"
-          if git ls-remote --exit-code --heads origin gh-pages >/dev/null 2>&1; then
-            git fetch --depth=1 origin gh-pages:refs/remotes/origin/gh-pages
-            git archive refs/remotes/origin/gh-pages | tar -x -C "$stage"
-          fi
-
       - name: Assemble staging tree
+        if: env.SKIP != 'true'
         run: |
           set -euo pipefail
           stage="$RUNNER_TEMP/site"
           mkdir -p "$stage/apt/pool/main/f/filegator"
           cp "$RUNNER_TEMP/debs"/*.deb "$stage/apt/pool/main/f/filegator/"
-          scripts/prune-pool.sh "$stage/apt" 5
+          scripts/prune-pool.sh "$stage/apt" 3
           touch "$stage/.nojekyll"
 
       - name: Import signing key
+        if: env.SKIP != 'true'
         env:
           GPG_PRIVATE_KEY: ${{ secrets.GPG_PRIVATE_KEY }}
         run: |
@@ -103,6 +135,7 @@ jobs:
           echo "GNUPGHOME=$GNUPGHOME" >> "$GITHUB_ENV"
 
       - name: Build indexes and sign
+        if: env.SKIP != 'true'
         env:
           GPG_PASSPHRASE: ${{ secrets.GPG_PASSPHRASE }}
         run: |
@@ -110,6 +143,7 @@ jobs:
           scripts/publish-apt.sh "$RUNNER_TEMP/site/apt"
 
       - name: Publish gh-pages
+        if: env.SKIP != 'true'
         run: |
           set -euo pipefail
           stage="$RUNNER_TEMP/site"

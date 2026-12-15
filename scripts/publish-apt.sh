@@ -22,7 +22,6 @@ apt_dir=$1
 cd "$apt_dir"
 
 architectures=(amd64 arm64 armhf i386)
-suites=(stable testing)
 tmp=$(mktemp -d)
 trap 'rm -rf "$tmp"' EXIT
 passphrase_file="$tmp/passphrase"
@@ -37,19 +36,10 @@ gpg_sign() {
 mkdir -p pool/main/f/filegator
 
 for arch in "${architectures[@]}"; do
-  all="$tmp/Packages-$arch"
-  apt-ftparchive packages pool > "$all"
-
-  # Pre-releases carry a ~ and never belong in stable.
-  awk -v RS='' -v ORS='\n\n' '!/Version: .*~/' "$all" > "$tmp/stable-$arch"
-  cp "$all" "$tmp/testing-$arch"
-
-  for suite in "${suites[@]}"; do
-    target="dists/$suite/main/binary-$arch"
-    mkdir -p "$target"
-    cp "$tmp/$suite-$arch" "$target/Packages"
-    gzip -9n -c "$target/Packages" > "$target/Packages.gz"
-  done
+  target="dists/stable/main/binary-$arch"
+  mkdir -p "$target"
+  apt-ftparchive packages pool > "$target/Packages"
+  gzip -9n -c "$target/Packages" > "$target/Packages.gz"
 done
 
 key_id=$(gpg --list-secret-keys --with-colons | awk -F: '$1 == "sec" {print $5; exit}')
@@ -59,20 +49,18 @@ if [ -z "$key_id" ]; then
 fi
 gpg --batch --yes --export "$key_id" > filegator-archive-keyring.gpg
 
-for suite in "${suites[@]}"; do
-  conf="$tmp/release-$suite.conf"
-  cat > "$conf" <<EOF
+conf="$tmp/release-stable.conf"
+cat > "$conf" <<EOF
 APT::FTPArchive::Release {
   Origin "FileGator";
   Label "FileGator";
-  Suite "$suite";
-  Codename "$suite";
+  Suite "stable";
+  Codename "stable";
   Architectures "amd64 arm64 armhf i386";
   Components "main";
   Description "FileGator APT repository";
 };
 EOF
-  apt-ftparchive -c "$conf" release "dists/$suite" > "dists/$suite/Release"
-  gpg_sign --clearsign -o "dists/$suite/InRelease" "dists/$suite/Release"
-  gpg_sign --detach-sign --armor -o "dists/$suite/Release.gpg" "dists/$suite/Release"
-done
+apt-ftparchive -c "$conf" release "dists/stable" > "dists/stable/Release"
+gpg_sign --clearsign -o "dists/stable/InRelease" "dists/stable/Release"
+gpg_sign --detach-sign --armor -o "dists/stable/Release.gpg" "dists/stable/Release"

@@ -12,20 +12,11 @@ tag=$1
 tarballs_dir=$2
 out_dir=$3
 
-case "$tag" in
-  v[0-9]*) ;;
-  *)
-    echo "tag must start with v and a version: $tag" >&2
-    exit 2
-    ;;
-esac
-
-# Debian sorts ~ before the empty string, so v8.0.0-rc1 becomes 8.0.0~rc1.
-deb_version=$(printf '%s' "${tag#v}" | sed 's/-/~/g')
-if ! printf '%s' "$deb_version" | grep -Eq '^[0-9][0-9A-Za-z.+~]*$'; then
-  echo "tag does not map to a valid Debian version: $tag -> $deb_version" >&2
+if ! printf '%s' "$tag" | grep -Eq '^v[0-9]+(\.[0-9]+)+$'; then
+  echo "tag must be a final release like v8.1.3: $tag" >&2
   exit 2
 fi
+deb_version=${tag#v}
 
 repo_root=$(cd "$(dirname "$0")/.." && pwd)
 packaging="$repo_root/packaging"
