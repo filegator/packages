@@ -1,0 +1,15 @@
+[Unit]
+Description=FileGator
+After=network.target
+RequiresMountsFor=/srv/filegator
+
+[Service]
+User=filegator
+Group=filegator
+WorkingDirectory=/srv/filegator
+EnvironmentFile=-/etc/default/filegator
+ExecStart=/usr/bin/filegator -init -addr 127.0.0.1:8080
+Restart=on-failure
+
+[Install]
+WantedBy=multi-user.target

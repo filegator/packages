@@ -1,0 +1,16 @@
+#!/bin/sh
+set -e
+
+# The service account owns application state only; package files stay root-owned.
+if ! getent group filegator >/dev/null; then
+  addgroup --system filegator
+fi
+if ! getent passwd filegator >/dev/null; then
+  adduser --system --ingroup filegator --home /srv/filegator \
+    --no-create-home --shell /usr/sbin/nologin filegator
+fi
+
+# Never touch existing state; the binary creates config.json and users.json.
+install -d -o filegator -g filegator -m 0700 /srv/filegator
+
+exit 0

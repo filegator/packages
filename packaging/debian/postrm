@@ -1,0 +1,6 @@
+#!/bin/sh
+set -e
+
+# Purge intentionally leaves /srv/filegator in place: it holds stored files,
+# users and keys, and deleting it would destroy the instance.
+exit 0

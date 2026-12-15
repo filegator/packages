@@ -1,0 +1,132 @@
+name: Publish packages
+
+on:
+  repository_dispatch:
+    types: [release]
+  workflow_dispatch:
+    inputs:
+      tag:
+        description: Release tag to publish, for example v8.1.3
+        required: true
+        type: string
+
+permissions:
+  contents: write
+
+concurrency:
+  group: publish-packages
+  cancel-in-progress: false
+
+jobs:
+  apt:
+    runs-on: ubuntu-latest
+    environment: packages
+    env:
+      TAG: ${{ github.event.client_payload.tag || inputs.tag }}
+    steps:
+      - uses: actions/checkout@v7
+
+      - name: Validate tag
+        run: |
+          set -euo pipefail
+          if ! printf '%s' "$TAG" | grep -Eq '^v[0-9][0-9A-Za-z.+~-]*$'; then
+            echo "invalid release tag: $TAG" >&2
+            exit 1
+          fi
+
+      - name: Install packaging tools
+        run: |
+          set -euo pipefail
+          sudo apt-get update
+          sudo apt-get install -y --no-install-recommends apt-utils gnupg
+
+      - name: Download release assets
+        run: |
+          set -euo pipefail
+          assets="$RUNNER_TEMP/assets"
+          mkdir -p "$assets"
+          base="https://github.com/filegator/filegator/releases/download/$TAG"
+          for name in \
+            "filegator_${TAG}_linux_386.tar.gz" \
+            "filegator_${TAG}_linux_amd64.tar.gz" \
+            "filegator_${TAG}_linux_armv7.tar.gz" \
+            "filegator_${TAG}_linux_arm64.tar.gz" \
+            "SHA256SUMS"; do
+            curl -fsSL --retry 3 -o "$assets/$name" "$base/$name"
+          done
+
+          grep -E "  filegator_${TAG}_linux_(386|amd64|armv7|arm64)\.tar\.gz$" \
+            "$assets/SHA256SUMS" > "$assets/selected.sha256"
+          if [ "$(wc -l < "$assets/selected.sha256")" -ne 4 ]; then
+            echo "expected 4 Linux tarball checksums in SHA256SUMS" >&2
+            exit 1
+          fi
+          (cd "$assets" && sha256sum -c selected.sha256)
+
+      - name: Build .deb packages
+        run: |
+          set -euo pipefail
+          scripts/build-debs.sh "$TAG" "$RUNNER_TEMP/assets" "$RUNNER_TEMP/debs"
+
+      - name: Fetch current published tree
+        run: |
+          set -euo pipefail
+          stage="$RUNNER_TEMP/site"
+          rm -rf "$stage"
+          mkdir -p "$stage"
+          if git ls-remote --exit-code --heads origin gh-pages >/dev/null 2>&1; then
+            git fetch --depth=1 origin gh-pages:refs/remotes/origin/gh-pages
+            git archive refs/remotes/origin/gh-pages | tar -x -C "$stage"
+          fi
+
+      - name: Assemble staging tree
+        run: |
+          set -euo pipefail
+          stage="$RUNNER_TEMP/site"
+          mkdir -p "$stage/apt/pool/main/f/filegator"
+          cp "$RUNNER_TEMP/debs"/*.deb "$stage/apt/pool/main/f/filegator/"
+          scripts/prune-pool.sh "$stage/apt" 5
+          touch "$stage/.nojekyll"
+
+      - name: Import signing key
+        env:
+          GPG_PRIVATE_KEY: ${{ secrets.GPG_PRIVATE_KEY }}
+        run: |
+          set -euo pipefail
+          if [ -z "${GPG_PRIVATE_KEY:-}" ]; then
+            echo "GPG_PRIVATE_KEY secret is missing" >&2
+            exit 1
+          fi
+          export GNUPGHOME="$RUNNER_TEMP/gnupg"
+          mkdir -p -m 0700 "$GNUPGHOME"
+          printf '%s' "$GPG_PRIVATE_KEY" | gpg --batch --quiet --import
+          echo "GNUPGHOME=$GNUPGHOME" >> "$GITHUB_ENV"
+
+      - name: Build indexes and sign
+        env:
+          GPG_PASSPHRASE: ${{ secrets.GPG_PASSPHRASE }}
+        run: |
+          set -euo pipefail
+          scripts/publish-apt.sh "$RUNNER_TEMP/site/apt"
+
+      - name: Publish gh-pages
+        run: |
+          set -euo pipefail
+          stage="$RUNNER_TEMP/site"
+
+          # Keep the previous tree reachable for rollback under one moving tag.
+          if old=$(git rev-parse --verify --quiet refs/remotes/origin/gh-pages); then
+            git push --force origin "$old:refs/tags/backup/previous"
+          fi
+
+          # Create a fresh single-commit history without touching the working tree.
+          export GIT_INDEX_FILE="$RUNNER_TEMP/gh-pages.index"
+          rm -f "$GIT_INDEX_FILE"
+          git --work-tree="$stage" add -A
+          tree=$(git write-tree)
+          export GIT_AUTHOR_NAME=github-actions
+          export GIT_AUTHOR_EMAIL=github-actions@users.noreply.github.com
+          export GIT_COMMITTER_NAME=github-actions
+          export GIT_COMMITTER_EMAIL=github-actions@users.noreply.github.com
+          commit=$(git commit-tree "$tree" -m "Publish packages for $TAG")
+          git push --force origin "$commit:refs/heads/gh-pages"
