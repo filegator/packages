@@ -73,10 +73,12 @@ Priority: optional
 Architecture: $arch
 Depends: ca-certificates, adduser
 Installed-Size: $installed_size
-Maintainer: alcalbg <alcalbg@gmail.com>
+Maintainer: Milos Stojanovic <alcalbg@gmail.com>
+Homepage: https://filegator.io
 Description: self-hosted web file manager
  FileGator is a self-hosted, open-source web file manager served by a
  single static binary. Application state lives under /srv/filegator.
+ Web page: https://filegator.io
 EOF
 
   # Normalize permissions so the package layout does not depend on the runner umask.
