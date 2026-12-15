@@ -55,7 +55,7 @@ jobs:
             curl -fsSL --retry 3 -o "$assets/$name" "$base/$name"
           done
 
-          grep -E "  filegator_${TAG}_linux_(386|amd64|armv7|arm64)\.tar\.gz$" \
+          grep -E "  (\./)?filegator_${TAG}_linux_(386|amd64|armv7|arm64)\.tar\.gz$" \
             "$assets/SHA256SUMS" > "$assets/selected.sha256"
           if [ "$(wc -l < "$assets/selected.sha256")" -ne 4 ]; then
             echo "expected 4 Linux tarball checksums in SHA256SUMS" >&2
