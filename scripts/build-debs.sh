@@ -65,7 +65,7 @@ for entry in "${architectures[@]}"; do
   install -m 0755 "$packaging/debian/postrm" "$root/DEBIAN/postrm"
 
   installed_size=$(du -sk "$root" | cut -f1)
-  cat > "$root/DEBIAN/control" <<EOF
+  cat >"$root/DEBIAN/control" <<EOF
 Package: filegator
 Version: $deb_version
 Section: web
@@ -73,7 +73,7 @@ Priority: optional
 Architecture: $arch
 Depends: ca-certificates, adduser
 Installed-Size: $installed_size
-Maintainer: FileGator <noreply@filegator.io>
+Maintainer: alcalbg <alcalbg@gmail.com>
 Description: self-hosted web file manager
  FileGator is a self-hosted, open-source web file manager served by a
  single static binary. Application state lives under /srv/filegator.
