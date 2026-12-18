@@ -52,3 +52,11 @@ scripts/build-debs.sh v8.1.3 /path/to/tarballs /path/to/output
 
 The script expects `filegator_<tag>_linux_{amd64,arm64,armv7,386}.tar.gz` and
 builds `filegator_<debian-version>_{amd64,arm64,armhf,i386}.deb`.
+
+## Maintainer scripts
+
+`postinst` creates the `filegator` user/group and `/srv/filegator`, and never
+enables or starts the service on a fresh install. On upgrade it reloads the
+systemd unit and restarts `filegator.service` only if it was active, so a
+stopped or disabled service stays stopped. `prerm` stops and disables the
+service only on `remove` or `purge`; `postrm` leaves `/srv/filegator` in place.

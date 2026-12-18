@@ -13,4 +13,19 @@ fi
 # Never touch existing state; the binary creates config.json and users.json.
 install -d -o filegator -g filegator -m 0700 /srv/filegator
 
+# On upgrade, restart a running service so it picks up the new binary and unit.
+# A fresh install is never started, and a stopped or disabled service stays
+# stopped. deb-systemd-invoke respects policy-rc.d; the direct systemctl
+# fallback covers minimal systems without init-system-helpers.
+if [ "$1" = "configure" ] && [ -n "$2" ] && [ -d /run/systemd/system ] && command -v systemctl >/dev/null 2>&1; then
+  systemctl daemon-reload >/dev/null 2>&1 || true
+  if systemctl is-active --quiet filegator.service; then
+    if command -v deb-systemd-invoke >/dev/null 2>&1; then
+      deb-systemd-invoke restart filegator.service >/dev/null 2>&1 || true
+    else
+      systemctl restart filegator.service >/dev/null 2>&1 || true
+    fi
+  fi
+fi
+
 exit 0
