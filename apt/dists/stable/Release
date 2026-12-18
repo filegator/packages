@@ -1,0 +1,49 @@
+Acquire-By-Hash: yes
+Architectures: amd64 arm64 armhf i386
+Codename: stable
+Components: main
+Date: Fri, 18 Dec 2026 22:42:35 +0000
+Description: FileGator APT repository
+Label: FileGator
+Origin: FileGator
+Suite: stable
+MD5Sum:
+ 80bd9fc45c742614a3eed110854e4d94              218 Release
+ 1d03f71078e8002b937210283d7b602d             9738 main/binary-amd64/Packages
+ bdc534ca46674c71ba6a0df90ad2999d             2617 main/binary-amd64/Packages.gz
+ 1d03f71078e8002b937210283d7b602d             9738 main/binary-arm64/Packages
+ bdc534ca46674c71ba6a0df90ad2999d             2617 main/binary-arm64/Packages.gz
+ 1d03f71078e8002b937210283d7b602d             9738 main/binary-armhf/Packages
+ bdc534ca46674c71ba6a0df90ad2999d             2617 main/binary-armhf/Packages.gz
+ 1d03f71078e8002b937210283d7b602d             9738 main/binary-i386/Packages
+ bdc534ca46674c71ba6a0df90ad2999d             2617 main/binary-i386/Packages.gz
+SHA1:
+ 825a57da93f12fa0abd32b28df8581f4ce864f6d              218 Release
+ c3a4feb9b9f60897e1e6b9a4317e45c7e530c811             9738 main/binary-amd64/Packages
+ bb486075f6b53373adaa8db44b2da5dbf348212e             2617 main/binary-amd64/Packages.gz
+ c3a4feb9b9f60897e1e6b9a4317e45c7e530c811             9738 main/binary-arm64/Packages
+ bb486075f6b53373adaa8db44b2da5dbf348212e             2617 main/binary-arm64/Packages.gz
+ c3a4feb9b9f60897e1e6b9a4317e45c7e530c811             9738 main/binary-armhf/Packages
+ bb486075f6b53373adaa8db44b2da5dbf348212e             2617 main/binary-armhf/Packages.gz
+ c3a4feb9b9f60897e1e6b9a4317e45c7e530c811             9738 main/binary-i386/Packages
+ bb486075f6b53373adaa8db44b2da5dbf348212e             2617 main/binary-i386/Packages.gz
+SHA256:
+ 9237ebf627a079ca31e3eb7d4863fcff9b12189700916287d454cc27a87aed03              218 Release
+ 7e0932a45c1a8bb29ed0e31cf8fb834be6321f16635d8e6e4d8b4cd6889f3073             9738 main/binary-amd64/Packages
+ a56fda5e9d4a5b6f4222d977f7881d5c89de91affbd365f574234e8cb166259e             2617 main/binary-amd64/Packages.gz
+ 7e0932a45c1a8bb29ed0e31cf8fb834be6321f16635d8e6e4d8b4cd6889f3073             9738 main/binary-arm64/Packages
+ a56fda5e9d4a5b6f4222d977f7881d5c89de91affbd365f574234e8cb166259e             2617 main/binary-arm64/Packages.gz
+ 7e0932a45c1a8bb29ed0e31cf8fb834be6321f16635d8e6e4d8b4cd6889f3073             9738 main/binary-armhf/Packages
+ a56fda5e9d4a5b6f4222d977f7881d5c89de91affbd365f574234e8cb166259e             2617 main/binary-armhf/Packages.gz
+ 7e0932a45c1a8bb29ed0e31cf8fb834be6321f16635d8e6e4d8b4cd6889f3073             9738 main/binary-i386/Packages
+ a56fda5e9d4a5b6f4222d977f7881d5c89de91affbd365f574234e8cb166259e             2617 main/binary-i386/Packages.gz
+SHA512:
+ af5a850a925e9ac20797414e0ef8ab04bb6d30fe57005a69b62035d63d9ae9ceb44f3f8acd1176bd8564f60268ac9d01779bdace1d4f58946df0ee045845e0cf              218 Release
+ 863f72409029e7c3ec57c28e61ae3fef1cdf55158ce98d98d20d715d74c1ad6dfff47e5b25038de8d2cf261e8f14e63f4727d5337881847bb0eaa3f057f1bb66             9738 main/binary-amd64/Packages
+ 40468cd6da2c6f53c0cbfe96f99fc12c7cf113834c91b1e616a06c26321ae65993677b9c5c4f42072f9f1fe9ff7c3f8495a3a6a479e40092ddd01d80b9c8c1fa             2617 main/binary-amd64/Packages.gz
+ 863f72409029e7c3ec57c28e61ae3fef1cdf55158ce98d98d20d715d74c1ad6dfff47e5b25038de8d2cf261e8f14e63f4727d5337881847bb0eaa3f057f1bb66             9738 main/binary-arm64/Packages
+ 40468cd6da2c6f53c0cbfe96f99fc12c7cf113834c91b1e616a06c26321ae65993677b9c5c4f42072f9f1fe9ff7c3f8495a3a6a479e40092ddd01d80b9c8c1fa             2617 main/binary-arm64/Packages.gz
+ 863f72409029e7c3ec57c28e61ae3fef1cdf55158ce98d98d20d715d74c1ad6dfff47e5b25038de8d2cf261e8f14e63f4727d5337881847bb0eaa3f057f1bb66             9738 main/binary-armhf/Packages
+ 40468cd6da2c6f53c0cbfe96f99fc12c7cf113834c91b1e616a06c26321ae65993677b9c5c4f42072f9f1fe9ff7c3f8495a3a6a479e40092ddd01d80b9c8c1fa             2617 main/binary-armhf/Packages.gz
+ 863f72409029e7c3ec57c28e61ae3fef1cdf55158ce98d98d20d715d74c1ad6dfff47e5b25038de8d2cf261e8f14e63f4727d5337881847bb0eaa3f057f1bb66             9738 main/binary-i386/Packages
+ 40468cd6da2c6f53c0cbfe96f99fc12c7cf113834c91b1e616a06c26321ae65993677b9c5c4f42072f9f1fe9ff7c3f8495a3a6a479e40092ddd01d80b9c8c1fa             2617 main/binary-i386/Packages.gz
