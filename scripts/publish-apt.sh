@@ -40,6 +40,20 @@ for arch in "${architectures[@]}"; do
   mkdir -p "$target"
   apt-ftparchive packages pool > "$target/Packages"
   gzip -9n -c "$target/Packages" > "$target/Packages.gz"
+
+  # Immutable copies addressed by their own checksum. APT uses these when the
+  # Release file advertises Acquire-By-Hash: yes, so a cached copy of the
+  # mutable Packages.gz can never be paired with a newer Release file.
+  # Older hashes already present in the published tree are kept for caches
+  # and clients that still hold an older Release file.
+  for algo in SHA256 SHA512; do
+    sum="${algo,,}sum"
+    mkdir -p "$target/by-hash/$algo"
+    for file in Packages Packages.gz; do
+      hash=$("$sum" "$target/$file" | cut -d' ' -f1)
+      cp "$target/$file" "$target/by-hash/$algo/$hash"
+    done
+  done
 done
 
 key_id=$(gpg --list-secret-keys --with-colons | awk -F: '$1 == "sec" {print $5; exit}')
@@ -61,6 +75,8 @@ APT::FTPArchive::Release {
   Description "FileGator APT repository";
 };
 EOF
-apt-ftparchive -c "$conf" release "dists/stable" > "dists/stable/Release"
+apt-ftparchive -c "$conf" \
+  -o APT::FTPArchive::Release::Acquire-By-Hash=yes \
+  release "dists/stable" > "dists/stable/Release"
 gpg_sign --clearsign -o "dists/stable/InRelease" "dists/stable/Release"
 gpg_sign --detach-sign --armor -o "dists/stable/Release.gpg" "dists/stable/Release"

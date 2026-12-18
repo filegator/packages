@@ -42,6 +42,16 @@ Only final releases (`v8.1.3` → `8.1.3`) are published, to the `stable` suite;
 pre-release tags are rejected. The pool retains the newest three versions per
 architecture.
 
+## APT indexes and cache safety
+
+`scripts/publish-apt.sh` writes `Packages` and `Packages.gz` for each
+architecture, copies them to immutable
+`by-hash/SHA256/<hash>` and `by-hash/SHA512/<hash>` paths, and generates
+`Release` with `Acquire-By-Hash: yes`. APT fetches indexes by hash, so a CDN
+serving an older mutable `Packages.gz` cannot produce a checksum mismatch
+against a newer `Release`; older by-hash copies stay in the published tree for
+clients or caches still holding an earlier `Release`.
+
 ## Local build
 
 With release tarballs downloaded into a directory:
