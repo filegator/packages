@@ -73,7 +73,7 @@ Priority: optional
 Architecture: $arch
 Depends: ca-certificates, adduser
 Installed-Size: $installed_size
-Maintainer: Milos Stojanovic <alcalbg@gmail.com>
+Maintainer: Milos Stojanovic <milos@interactive32.com>
 Homepage: https://filegator.io
 Description: self-hosted web file manager
  FileGator is a self-hosted, open-source web file manager served by a
