@@ -1,0 +1,240 @@
+Package: filegator
+Architecture: amd64
+Version: 8.1.8
+Priority: optional
+Section: web
+Maintainer: Milos Stojanovic <milos@interactive32.com>
+Installed-Size: 14884
+Depends: ca-certificates, adduser
+Filename: pool/main/f/filegator/filegator_8.1.8_amd64.deb
+Size: 4661496
+MD5sum: 0564f5ae073a036920eed0e02d525591
+SHA1: c8e1c91ce52a3405fda2e9fb21071513f6174e28
+SHA256: e54e050b7542eb147268bb95f82f1c66fda394b6f6db7291c9a91e91bbd91adc
+SHA512: 1656411172da628fb5a90cfa02bff616d439b735c0f565878a224de65f866a6191e42fe101d38cf95f2620a0132f436e4e11140eed6529bcecc60cf98ceb7b40
+Homepage: https://filegator.io
+Description: self-hosted web file manager
+ FileGator is a self-hosted, open-source web file manager served by a
+ single static binary. Application state lives under /srv/filegator.
+ Web page: https://filegator.io
+
+Package: filegator
+Architecture: arm64
+Version: 8.1.8
+Priority: optional
+Section: web
+Maintainer: Milos Stojanovic <milos@interactive32.com>
+Installed-Size: 13952
+Depends: ca-certificates, adduser
+Filename: pool/main/f/filegator/filegator_8.1.8_arm64.deb
+Size: 4162126
+MD5sum: 029dea29faf276451f146a26175910e5
+SHA1: e36145fd55278eb3109ab946c3ba172a61bc2307
+SHA256: 8ad95e9fa614750f371692c1c384ddb1e5b35a50023c66d93ae66b5a142ad9a1
+SHA512: 655e6d546a1316a2b51d0b9c828cc318ec3b876b944948563835ceaeb59c923cd2412ccaa92d9b9b8b2756bf4ae381b7dd8ab710c0a5f34d0b58699a64b82dcd
+Homepage: https://filegator.io
+Description: self-hosted web file manager
+ FileGator is a self-hosted, open-source web file manager served by a
+ single static binary. Application state lives under /srv/filegator.
+ Web page: https://filegator.io
+
+Package: filegator
+Architecture: armhf
+Version: 8.1.8
+Priority: optional
+Section: web
+Maintainer: Milos Stojanovic <milos@interactive32.com>
+Installed-Size: 14528
+Depends: ca-certificates, adduser
+Filename: pool/main/f/filegator/filegator_8.1.8_armhf.deb
+Size: 4313648
+MD5sum: 6d60a7693632dfe3147e7414a5068e57
+SHA1: aee4c1af2032e59aacf5804911d7e82c586b1d39
+SHA256: 571a02764ccc1121ceeabc46b9747bb8bd40825f19f89ccc8e183473f5a7c6a4
+SHA512: e16fb2eb591f5a293f141b4f87e7ee0d18ab98f38d197aa6acdb52c0f127d2e6f26667f9a0f83cf8b928eddf0d6010ca967302fa0083e7dcfefb37c4391ef7db
+Homepage: https://filegator.io
+Description: self-hosted web file manager
+ FileGator is a self-hosted, open-source web file manager served by a
+ single static binary. Application state lives under /srv/filegator.
+ Web page: https://filegator.io
+
+Package: filegator
+Architecture: i386
+Version: 8.1.8
+Priority: optional
+Section: web
+Maintainer: Milos Stojanovic <milos@interactive32.com>
+Installed-Size: 14332
+Depends: ca-certificates, adduser
+Filename: pool/main/f/filegator/filegator_8.1.8_i386.deb
+Size: 4452460
+MD5sum: 91fb44c25fda2c5eea24d6e98877e83a
+SHA1: a42f1b068cede344773f13a75dc7eb057defb632
+SHA256: e504540d762f847bb28e674622c2fe392805e11f64076dbb3a79ab106e160fbf
+SHA512: d875469359eb61aa34fdb7394ca297c2b59d07247645050026b3aa2eb3143074a81f02cd0f32e49c94e5c29f501664eb5673c62c0524253470cfe28ac02c2e90
+Homepage: https://filegator.io
+Description: self-hosted web file manager
+ FileGator is a self-hosted, open-source web file manager served by a
+ single static binary. Application state lives under /srv/filegator.
+ Web page: https://filegator.io
+
+Package: filegator
+Architecture: amd64
+Version: 8.1.9
+Priority: optional
+Section: web
+Maintainer: Milos Stojanovic <milos@interactive32.com>
+Installed-Size: 14904
+Depends: ca-certificates, adduser
+Filename: pool/main/f/filegator/filegator_8.1.9_amd64.deb
+Size: 4665720
+MD5sum: 1f6508fa0104722c35ea20411851c5ac
+SHA1: 63d4ef382d6b7c52800b3910edd6a6599f220d5b
+SHA256: 974e397fa0aedd621d7d61d7e0f66a7a5ba5f63276a87d9c3841166033a812fc
+SHA512: faca3938af412c835a56564fc0fe6623751ef544f48b636c35eae5286612acfbd470ab6ab75a7a1d8155bb8d0bac08aa7d23c16fb4574c96d4cd51e643f6f8ad
+Homepage: https://filegator.io
+Description: self-hosted web file manager
+ FileGator is a self-hosted, open-source web file manager served by a
+ single static binary. Application state lives under /srv/filegator.
+ Web page: https://filegator.io
+
+Package: filegator
+Architecture: arm64
+Version: 8.1.9
+Priority: optional
+Section: web
+Maintainer: Milos Stojanovic <milos@interactive32.com>
+Installed-Size: 14016
+Depends: ca-certificates, adduser
+Filename: pool/main/f/filegator/filegator_8.1.9_arm64.deb
+Size: 4168622
+MD5sum: b8e6060060d716ef8e67929eb9d59769
+SHA1: ba13b0bc8f748d846ffee0098c9449ac13480121
+SHA256: 5c96e15bbe0acd60c9dc54c08174bd7bfdbab907781538711cbed6ab940362c4
+SHA512: f679fefa376f19490fe01ec05f7c66bcb164abf41ed15b4e1a608c25f2399514b9c345aca034de066a522f1c390896a56477600a4a755a24ccdbedd440a7c0d0
+Homepage: https://filegator.io
+Description: self-hosted web file manager
+ FileGator is a self-hosted, open-source web file manager served by a
+ single static binary. Application state lives under /srv/filegator.
+ Web page: https://filegator.io
+
+Package: filegator
+Architecture: armhf
+Version: 8.1.9
+Priority: optional
+Section: web
+Maintainer: Milos Stojanovic <milos@interactive32.com>
+Installed-Size: 14592
+Depends: ca-certificates, adduser
+Filename: pool/main/f/filegator/filegator_8.1.9_armhf.deb
+Size: 4320738
+MD5sum: 313a5f2b484f7cf8449f9870f386ca48
+SHA1: 7bef09708d42ad32f695c62d46d9fc9d4db2c591
+SHA256: bf80d63dc654cfed822bf5380d254fabaf7bcfb8022203987393e70099fd0970
+SHA512: 285cd56cb8c96acaa2e5cf43ac45a3563bc1ec1718ab5a12b30ec4bc990e83cbfa38e3000aab09a1e8fb9c8817e291567a6edae313562b20be29314c2272ae72
+Homepage: https://filegator.io
+Description: self-hosted web file manager
+ FileGator is a self-hosted, open-source web file manager served by a
+ single static binary. Application state lives under /srv/filegator.
+ Web page: https://filegator.io
+
+Package: filegator
+Architecture: i386
+Version: 8.1.9
+Priority: optional
+Section: web
+Maintainer: Milos Stojanovic <milos@interactive32.com>
+Installed-Size: 14352
+Depends: ca-certificates, adduser
+Filename: pool/main/f/filegator/filegator_8.1.9_i386.deb
+Size: 4457336
+MD5sum: 1a2e78cd594df520ffc8025e6719f4dd
+SHA1: 2bd28187dacca51126c69fbe826177aeddb3ca23
+SHA256: f798650e55188f03bde4d3a05107c5ba6bb02d6de0d0460e7ce3f4bcd1437ee1
+SHA512: c70d0799945d487703318ad4a49d972710f8773994d2fd08ec1a930445d2801826e1b91fbd2b6f8845ddbf7bebc20f1dc472c03238b5583ba3297664ee9424be
+Homepage: https://filegator.io
+Description: self-hosted web file manager
+ FileGator is a self-hosted, open-source web file manager served by a
+ single static binary. Application state lives under /srv/filegator.
+ Web page: https://filegator.io
+
+Package: filegator
+Architecture: amd64
+Version: 8.2.0
+Priority: optional
+Section: web
+Maintainer: Milos Stojanovic <milos@interactive32.com>
+Installed-Size: 15060
+Depends: ca-certificates, adduser
+Filename: pool/main/f/filegator/filegator_8.2.0_amd64.deb
+Size: 4706726
+MD5sum: b2432ed9fb73aa05e522d30485c11781
+SHA1: db47ff9d78c6c06a72ad9fa6db144b332697c29c
+SHA256: 321ecd36dd167ca96baed6bcc5f0799103be2cd46677694f94a29bdccaf96a20
+SHA512: b183586f745cf1b71c4fb54fd57a2ee2bf90dffd0d7d616b3d2b369bb7da45240befd03d6f7be754f5e69340712bc86e7817cd8542e33e07cbea196144b8f899
+Homepage: https://filegator.io
+Description: self-hosted web file manager
+ FileGator is a self-hosted, open-source web file manager served by a
+ single static binary. Application state lives under /srv/filegator.
+ Web page: https://filegator.io
+
+Package: filegator
+Architecture: arm64
+Version: 8.2.0
+Priority: optional
+Section: web
+Maintainer: Milos Stojanovic <milos@interactive32.com>
+Installed-Size: 14144
+Depends: ca-certificates, adduser
+Filename: pool/main/f/filegator/filegator_8.2.0_arm64.deb
+Size: 4205144
+MD5sum: 7303da8aa85484757972db96f5f85550
+SHA1: b59b632dfda7cc6a2887b45522a2ec8ff8551a31
+SHA256: e416e202c5fe3b9c47ad881c19f68a9fd9c198dad408d53b7b79f4dd77602853
+SHA512: 4d896e0428f1e6e62ff7014dcf9274a04d5f0a5dc43bb414f84dbef6eee339c35bd28cce838ebe10dc2b6506da26aa682e863eb118959ad30cb4a7ec59b97257
+Homepage: https://filegator.io
+Description: self-hosted web file manager
+ FileGator is a self-hosted, open-source web file manager served by a
+ single static binary. Application state lives under /srv/filegator.
+ Web page: https://filegator.io
+
+Package: filegator
+Architecture: armhf
+Version: 8.2.0
+Priority: optional
+Section: web
+Maintainer: Milos Stojanovic <milos@interactive32.com>
+Installed-Size: 14784
+Depends: ca-certificates, adduser
+Filename: pool/main/f/filegator/filegator_8.2.0_armhf.deb
+Size: 4357136
+MD5sum: bac0ab388f0d4c0690e393933711def4
+SHA1: f5239e782e97a702201c7c96690f086be5554f35
+SHA256: e5100adff1a8498c19b48d9e656ced651744fedb798abd521324856c2b77795e
+SHA512: 9e6c3283c40bd85e8248d46f5e9ffa69d58579c06b890dcb19a7de787361ce5ff4fbb879bf2ff0f84325b118cd620f5c661b54505a48457da8c3ece094c081a5
+Homepage: https://filegator.io
+Description: self-hosted web file manager
+ FileGator is a self-hosted, open-source web file manager served by a
+ single static binary. Application state lives under /srv/filegator.
+ Web page: https://filegator.io
+
+Package: filegator
+Architecture: i386
+Version: 8.2.0
+Priority: optional
+Section: web
+Maintainer: Milos Stojanovic <milos@interactive32.com>
+Installed-Size: 14508
+Depends: ca-certificates, adduser
+Filename: pool/main/f/filegator/filegator_8.2.0_i386.deb
+Size: 4495606
+MD5sum: 411340042394a5b465eaab71c2a17ed8
+SHA1: a61c78defe86d1ac5e69ed94483cc627bddb97ff
+SHA256: 07ad636cfc733823f3243c49bfd537d9462f0bf1f506beec83fcf0378a45c160
+SHA512: bd54a7b93c5f5e611631185d8bebad110dc4f7998d8190556c6e41b28c13b533bdf0b6d5a5b9ac1da2c72434536256f5a38f66b9989d0a117ba5bada4bfa7bcc
+Homepage: https://filegator.io
+Description: self-hosted web file manager
+ FileGator is a self-hosted, open-source web file manager served by a
+ single static binary. Application state lives under /srv/filegator.
+ Web page: https://filegator.io
+
